@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Chat Platform</h1>
+            <p>Create a room and share the link to start chatting!</p>
+        </header>
+
+        <!-- Room Setup Section -->
+        <div id="room-setup" class="card">
+            <h2>Get Started</h2>
+            <div class="button-group">
+                <button id="create-room-btn" class="btn btn-primary">Create New Room</button>
+                <div class="divider">OR</div>
+                <div class="join-section">
+                    <input type="text" id="room-id-input" placeholder="Enter room ID">
+                    <button id="join-room-btn" class="btn btn-secondary">Join Room</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Room Link Section -->
+        <div id="room-link-section" class="card hidden">
+            <h2>Share This Link</h2>
+            <div class="link-container">
+                <input type="text" id="share-link" readonly>
+                <button id="copy-link-btn" class="btn btn-copy">Copy</button>
+            </div>
+            <p class="info">Send this link to your friend to join the chat</p>
+        </div>
+
+        <!-- Chat Room Section -->
+        <div id="chat-room" class="card hidden">
+            <div class="chat-header">
+                <h2>Chat Room: <span id="current-room-id"></span></h2>
+                <div class="status">
+                    <span id="connection-status" class="status-connected">● Connected</span>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="messages-container">
+                <div id="messages"></div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="message-input-container">
+                <input type="text" id="message-input" placeholder="Type your message...">
+                <button id="send-message-btn" class="btn btn-primary">Send</button>
+            </div>
+
+            <!-- Voice Chat Controls -->
+            <div class="voice-controls">
+                <button id="start-voice-btn" class="btn btn-voice">🎤 Start Voice Chat</button>
+                <button id="stop-voice-btn" class="btn btn-voice-stop hidden">🔴 Stop Voice Chat</button>
+                <div id="voice-status" class="voice-status hidden">
+                    <span class="pulse"></span>
+                    Voice chat active
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error hidden"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
